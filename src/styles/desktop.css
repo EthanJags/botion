@@ -1,0 +1,4 @@
+/* ================= Desktop app (Electron) ================= */
+html.desktop, html.desktop body { overflow: hidden; }
+/* window can be dragged from the empty parts of the page header area too */
+html.desktop .topbar { -webkit-app-region: no-drag; }

@@ -1,0 +1,89 @@
+/* ================= Phones (≤768px) ================= */
+.mobile-nav, .mobile-toolbar, .drawer-backdrop, .mobile-menu-btn { display: none; }
+.mobile-only { display: none !important; }
+
+@media (max-width: 768px) and (pointer: coarse) {
+  html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+  .app { height: 100dvh; }
+  /* stop iOS zooming into focused inputs */
+  input, textarea, select, .input { font-size: 16px !important; }
+
+  /* --- sidebar as a slide-in drawer --- */
+  .drawer-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 399; background: rgba(15,15,15,.45); animation: fade-in 160ms ease-out;
+  }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  .sidebar.mobile {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 400; width: min(86vw, 330px);
+    padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: var(--shadow-pop); animation: drawer-in 180ms ease-out; font-size: 15px;
+  }
+  @keyframes drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
+  .sidebar.mobile .sidebar-collapse { opacity: 1; }
+  .sidebar.mobile .sidebar-item { min-height: 36px; }
+  .sidebar.mobile .sidebar-item.page-item { height: 36px; }
+  .sidebar.mobile .si-kbd { display: none; }
+  /* no hover on touch: show the expand chevron and page actions all the time */
+  .sidebar.mobile .si-actions { display: flex; }
+  .sidebar.mobile .tree-icon { width: 44px; justify-content: flex-start; }
+  .sidebar.mobile .tree-toggle { display: flex; position: static; width: 20px; inset: auto; }
+  .sidebar.mobile .tree-page-icon { visibility: visible !important; }
+  .sidebar.mobile .sidebar-item:hover .tree-page-icon { visibility: visible; }
+
+  /* --- top bar --- */
+  .topbar { height: 48px; padding: 0 6px; padding-top: env(safe-area-inset-top); box-sizing: content-box; gap: 2px; }
+  .mobile-menu-btn, .mobile-only { display: inline-flex !important; }
+  .search-foot { display: none !important; }
+  .search-head .mobile-only { color: var(--blue); font-size: 15px; padding: 0 4px; }
+  .topbar .edited, .topbar .btn-text, .topbar-actions .icon-btn[title='Page history'], .topbar-actions .icon-btn[title='View all comments'] { display: none; }
+  .breadcrumbs .crumb-wrap:not(:last-child) { display: none; }
+  .breadcrumbs .crumb-wrap:last-child .crumb-sep { display: none; }
+  .crumb { max-width: 60vw; font-size: 15px; }
+  .topbar .icon-btn { width: 36px; height: 36px; }
+
+  /* --- bottom navigation --- */
+  .mobile-nav {
+    display: flex; flex-shrink: 0; justify-content: space-around; align-items: center; height: 52px;
+    padding-bottom: env(safe-area-inset-bottom); box-sizing: content-box;
+    background: var(--bg); box-shadow: inset 0 1px 0 var(--divider); z-index: 50;
+  }
+  .mobile-nav button { flex: 1; height: 100%; display: inline-flex; align-items: center; justify-content: center; color: var(--text-2); }
+  .mobile-nav button.active { color: var(--text); }
+  .mobile-nav button:active { background: var(--hover); }
+
+  /* --- keyboard toolbar --- */
+  .mobile-toolbar {
+    display: flex; position: fixed; left: 0; right: 0; z-index: 450; height: 44px; align-items: center; gap: 0; padding: 0 4px;
+    background: var(--bg-elevated); box-shadow: 0 -1px 0 var(--divider), 0 -4px 12px rgba(15,15,15,.06);
+    overflow-x: auto; scrollbar-width: none; padding-bottom: env(safe-area-inset-bottom); box-sizing: content-box;
+  }
+  .mobile-toolbar::-webkit-scrollbar { display: none; }
+  .mobile-toolbar button { flex-shrink: 0; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-2); border-radius: 6px; }
+  .mobile-toolbar button:active { background: var(--hover); }
+
+  /* --- page layout --- */
+  .page-view { --page-pad: 20px; padding-bottom: 40vh; }
+  .page-view.in-peek { --page-pad: 20px; }
+  .page-header { padding-top: 28px; }
+  .page-header.with-cover .page-icon-wrap { margin-top: -30px; height: 60px; }
+  .page-icon-wrap { height: 60px; }
+  .page-icon { width: 60px; height: 60px; font-size: 52px; }
+  .page-icon .icon-img { width: 60px !important; height: 60px !important; }
+  .page-title, .page-view.is-database:not(.in-peek) .page-title { font-size: 30px; }
+  .page-cover { height: 180px; min-height: 0; }
+  .page-controls, .cover-actions { opacity: 1; }
+  .cover-actions { right: 12px; }
+  /* drag handles and hover "+" are mouse-only; the keyboard toolbar replaces them */
+  .block-handle { display: none !important; }
+  .db-table-scroll { margin-left: -20px; padding-left: 20px; margin-right: -20px; padding-right: 20px; }
+  .page-db { padding: 0 16px; }
+  .db-toolbar { flex-wrap: wrap; row-gap: 4px; }
+
+  /* --- panels & overlays become full screen --- */
+  .right-panel { position: fixed; inset: 0; width: auto; z-index: 380; padding-top: env(safe-area-inset-top); }
+  .modal-overlay { padding: 0 !important; align-items: stretch !important; }
+  .modal { width: 100% !important; max-width: none !important; height: 100dvh; max-height: none !important; border-radius: 0 !important; }
+  .toasts { bottom: calc(72px + env(safe-area-inset-bottom)); width: calc(100% - 32px); }
+  .toast { max-width: 100%; }
+  .popover { max-width: calc(100vw - 16px); }
+}

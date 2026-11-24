@@ -1,0 +1,136 @@
+/* Design tokens modeled on Notion's light & dark themes */
+:root {
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI', Helvetica, 'Apple Color Emoji', Arial, sans-serif, 'Segoe UI Emoji', 'Segoe UI Symbol';
+  --font-serif: Lyon-Text, Georgia, ui-serif, serif;
+  --font-mono: iawriter-mono, Nitti, Menlo, Courier, monospace;
+  --font-code: 'SFMono-Regular', Menlo, Consolas, 'PT Mono', 'Liberation Mono', Courier, monospace;
+
+  --bg: #ffffff;
+  --bg-secondary: #f8f8f7; /* sidebar */
+  --bg-elevated: #ffffff; /* menus/popovers */
+  --bg-input: rgba(242, 241, 238, 0.6);
+  --bg-code: rgba(135, 131, 120, 0.15);
+  --bg-codeblock: #f7f6f3;
+  --text: rgb(50, 48, 44);
+  --text-2: rgba(55, 53, 47, 0.65);
+  --text-3: rgba(55, 53, 47, 0.45);
+  --text-sidebar: rgb(95, 94, 91);
+  --border: rgba(55, 53, 47, 0.16);
+  --divider: rgba(55, 53, 47, 0.09);
+  --hover: rgba(55, 53, 47, 0.06);
+  --active: rgba(55, 53, 47, 0.1);
+  --blue: #2383e2;
+  --blue-hover: #0077d4;
+  --blue-bg: rgba(35, 131, 226, 0.14);
+  --selection: rgba(35, 131, 226, 0.28);
+  --red: #eb5757;
+  --shadow-pop: 0 0 0 1px rgba(15, 15, 15, 0.05), 0 3px 6px rgba(15, 15, 15, 0.1), 0 9px 24px rgba(15, 15, 15, 0.2);
+  --shadow-card: 0 0 0 1px rgba(15, 15, 15, 0.1), 0 2px 4px rgba(15, 15, 15, 0.1);
+  --radius: 6px;
+
+  /* text colors */
+  --c-default: inherit;
+  --c-gray: #787774;
+  --c-brown: #9f6b53;
+  --c-orange: #d9730d;
+  --c-yellow: #cb912f;
+  --c-green: #448361;
+  --c-blue: #337ea9;
+  --c-purple: #9065b0;
+  --c-pink: #c14c8a;
+  --c-red: #d44c47;
+  /* block background colors */
+  --bg-default: transparent;
+  --bg-gray: #f1f1ef;
+  --bg-brown: #f4eeee;
+  --bg-orange: #fbecdd;
+  --bg-yellow: #fbf3db;
+  --bg-green: #edf3ec;
+  --bg-blue: #e7f3f8;
+  --bg-purple: rgba(244, 240, 247, 0.8);
+  --bg-pink: rgba(249, 238, 243, 0.8);
+  --bg-red: #fdebec;
+  /* select-option tag colors */
+  --tag-default: rgba(227, 226, 224, 0.5);
+  --tag-gray: rgb(227, 226, 224);
+  --tag-brown: rgb(238, 224, 218);
+  --tag-orange: rgb(250, 222, 201);
+  --tag-yellow: rgb(253, 236, 200);
+  --tag-green: rgb(219, 237, 219);
+  --tag-blue: rgb(211, 229, 239);
+  --tag-purple: rgb(232, 222, 238);
+  --tag-pink: rgb(245, 224, 233);
+  --tag-red: rgb(255, 226, 221);
+  --tag-text: rgb(50, 48, 44);
+}
+
+html[data-theme='dark'] {
+  --bg: #191919;
+  --bg-secondary: #202020;
+  --bg-elevated: #252525;
+  --bg-input: rgba(255, 255, 255, 0.055);
+  --bg-code: rgba(135, 131, 120, 0.15);
+  --bg-codeblock: #202020;
+  --text: rgba(255, 255, 255, 0.81);
+  --text-2: rgba(255, 255, 255, 0.46);
+  --text-3: rgba(255, 255, 255, 0.28);
+  --text-sidebar: rgba(255, 255, 255, 0.55);
+  --border: rgba(255, 255, 255, 0.13);
+  --divider: rgba(255, 255, 255, 0.094);
+  --hover: rgba(255, 255, 255, 0.055);
+  --active: rgba(255, 255, 255, 0.09);
+  --selection: rgba(35, 131, 226, 0.35);
+  --shadow-pop: 0 0 0 1px rgba(255, 255, 255, 0.094), 0 3px 6px rgba(0, 0, 0, 0.3), 0 9px 24px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.094), 0 2px 4px rgba(0, 0, 0, 0.3);
+
+  --c-gray: #9b9b9b;
+  --c-brown: #ba856f;
+  --c-orange: #c77d48;
+  --c-yellow: #ca9849;
+  --c-green: #529e72;
+  --c-blue: #379ad3;
+  --c-purple: #9d68d3;
+  --c-pink: #d15796;
+  --c-red: #df5452;
+  --bg-gray: #2f2f2f;
+  --bg-brown: #4a3228;
+  --bg-orange: #5c3b23;
+  --bg-yellow: #564328;
+  --bg-green: #243d30;
+  --bg-blue: #143a4e;
+  --bg-purple: #3c2d49;
+  --bg-pink: #4e2c3c;
+  --bg-red: #522e2a;
+  --tag-default: rgba(255, 255, 255, 0.094);
+  --tag-gray: rgba(255, 255, 255, 0.094);
+  --tag-brown: rgb(68, 42, 30);
+  --tag-orange: rgb(92, 59, 35);
+  --tag-yellow: rgb(86, 67, 40);
+  --tag-green: rgb(36, 61, 48);
+  --tag-blue: rgb(20, 58, 78);
+  --tag-purple: rgb(60, 45, 73);
+  --tag-pink: rgb(78, 44, 60);
+  --tag-red: rgb(82, 46, 42);
+  --tag-text: rgba(255, 255, 255, 0.81);
+}
+
+/* inline text color classes used inside rich text */
+.c-gray { color: var(--c-gray); } .c-brown { color: var(--c-brown); } .c-orange { color: var(--c-orange); }
+.c-yellow { color: var(--c-yellow); } .c-green { color: var(--c-green); } .c-blue { color: var(--c-blue); }
+.c-purple { color: var(--c-purple); } .c-pink { color: var(--c-pink); } .c-red { color: var(--c-red); }
+.bg-gray { background: var(--bg-gray); } .bg-brown { background: var(--bg-brown); } .bg-orange { background: var(--bg-orange); }
+.bg-yellow { background: var(--bg-yellow); } .bg-green { background: var(--bg-green); } .bg-blue { background: var(--bg-blue); }
+.bg-purple { background: var(--bg-purple); } .bg-pink { background: var(--bg-pink); } .bg-red { background: var(--bg-red); }
+
+/* select / status tags */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 6px; border-radius: 3px;
+  font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  color: var(--tag-text); background: var(--tag-default);
+}
+.tag-gray { background: var(--tag-gray); } .tag-brown { background: var(--tag-brown); } .tag-orange { background: var(--tag-orange); }
+.tag-yellow { background: var(--tag-yellow); } .tag-green { background: var(--tag-green); } .tag-blue { background: var(--tag-blue); }
+.tag-purple { background: var(--tag-purple); } .tag-pink { background: var(--tag-pink); } .tag-red { background: var(--tag-red); }
+.tag.status { border-radius: 10px; padding-left: 7px; }
+.tag.status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .55; }
+.swatch { width: 18px; height: 18px; border-radius: 3px; display: inline-block; box-shadow: inset 0 0 0 1px var(--divider); }

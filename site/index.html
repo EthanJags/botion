@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Botion: download for Mac</title>
+<meta name="description" content="An unofficial, local-first Notion-style notes app for Mac and the browser." />
+<link rel="icon" href="/app/favicon.svg" />
+<style>
+  :root { --text: #37352f; --muted: rgba(55,53,47,.65); --line: rgba(55,53,47,.12); --blue: #2383e2; --bg: #fff; --card: #f7f6f3; }
+  @media (prefers-color-scheme: dark) { :root { --text: rgba(255,255,255,.88); --muted: rgba(255,255,255,.55); --line: rgba(255,255,255,.12); --bg: #191919; --card: #252525; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 760px; margin: 0 auto; padding: 88px 24px 64px; }
+  .mark { width: 56px; height: 56px; border-radius: 12px; border: 2px solid var(--text); display: grid; place-items: center; font: 700 30px/1 Georgia, serif; margin-bottom: 28px; }
+  h1 { font-size: 44px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 14px; font-weight: 700; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 36px; max-width: 560px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; transition: background .12s ease, transform .12s ease; }
+  .btn:active { transform: scale(.98); }
+  .primary { background: var(--blue); color: #fff; }
+  .primary:hover { background: #0075d3; }
+  .secondary { color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .secondary:hover { background: var(--card); }
+  .btn svg { width: 18px; height: 18px; }
+  .small { font-size: 13px; color: var(--muted); margin: 0 0 56px; }
+  .small a { color: inherit; }
+  .card { background: var(--card); border-radius: 12px; padding: 22px 24px; margin-bottom: 16px; }
+  .card h2 { font-size: 16px; margin: 0 0 8px; }
+  .card ol, .card ul { margin: 0; padding-left: 20px; }
+  .card li { margin: 4px 0; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--line); padding: 2px 6px; border-radius: 4px; }
+  footer { margin-top: 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true">N</div>
+  <h1>Botion</h1>
+  <p class="lede">A fast, local-first notes and docs app with pages, databases, and a Notion-style editor. Your notes stay on your own computer.</p>
+
+  <div class="buttons">
+    <a class="btn primary" id="dl-arm" href="https://xjqun4acatijbi3t.public.blob.vercel-storage.com/downloads/Botion-AppleSilicon.dmg" download>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.84-3.47.84-.72 0-1.82-.82-3-.8-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg>
+      Download for Mac (Apple&nbsp;Silicon)
+    </a>
+    <a class="btn secondary" id="dl-x64" href="https://xjqun4acatijbi3t.public.blob.vercel-storage.com/downloads/Botion-Intel.dmg" download>Mac (Intel)</a>
+    <a class="btn secondary" href="/app/">Open in browser</a>
+  </div>
+  <p class="small">Not sure which Mac you have? Apple menu → About This Mac. "Chip: Apple M…" means Apple Silicon.</p>
+
+  <div class="card">
+    <h2>Installing on Mac</h2>
+    <ol>
+      <li>Open the downloaded <b>.dmg</b> and drag <b>Botion</b> into Applications.</li>
+      <li>The app isn't signed with an Apple developer certificate, so the first time macOS will block it. Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. (Or right-click the app → Open.)</li>
+      <li>If macOS says the app "is damaged", run this once in Terminal: <code>xattr -cr "/Applications/Botion.app"</code></li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Good to know</h2>
+    <ul>
+      <li>Everything you write is saved locally on your device. There's no account.</li>
+      <li>On Mac, your pages show up in Spotlight (⌘Space): type a page title to jump straight to it.</li>
+      <li>Use <b>Share</b> on any page to send a friend a link; they can open it here in the browser and keep a copy.</li>
+      <li>Anyone with a share link can view that page, so don't share anything private.</li>
+    </ul>
+  </div>
+
+  <footer>Unofficial fan project for personal use. Not affiliated with, endorsed by, or connected to Notion Labs, Inc. "Notion" is a trademark of its owner.</footer>
+</main>
+</body>
+</html>
