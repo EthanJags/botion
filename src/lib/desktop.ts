@@ -12,6 +12,7 @@ interface DesktopBridge {
   newWindow: (route: string) => void;
   chooseSnapshot: () => Promise<boolean>;
   spotlight?: (items: SpotlightItem[]) => void;
+  onAgentRequest?: (fn: (tool: string, args: Record<string, unknown>) => Promise<unknown>) => void;
 }
 
 export interface SpotlightItem {
@@ -92,6 +93,8 @@ export async function startDesktop() {
   if (!desktop) return;
   desktop.onCommand(handle);
   startSpotlight();
+  // AI assistants (MCP) read and edit pages through this window
+  desktop.onAgentRequest?.(async (tool, args) => (await import('./agent')).runAgentTool(tool, args));
   const info = await desktop.info().catch(() => null);
   const imported = useStore.getState().workspaces.some((w) => w.id.startsWith('notion-'));
   if (info?.snapshot && !imported && !localStorage.getItem('desktop-snapshot-imported')) {

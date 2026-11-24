@@ -62,7 +62,8 @@
       }
     },
     "asarUnpack": [
-      "desktop/*.node"
+      "desktop/*.node",
+      "desktop/mcp-bridge.cjs"
     ],
     "protocols": [
       {

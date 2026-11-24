@@ -12,7 +12,7 @@ const isMac = process.platform === 'darwin';
 // own data folder (never share one with the real Notion app)
 app.setName('Botion');
 {
-  const dir = path.join(app.getPath('appData'), 'Botion');
+  const dir = process.env.BOTION_DATA_DIR || path.join(app.getPath('appData'), 'Botion'); // override for testing
   const old = path.join(app.getPath('appData'), 'Notion Clone'); // the app's name before it became Botion
   try {
     if (!fs.existsSync(dir) && fs.existsSync(old)) fs.renameSync(old, dir);
@@ -98,7 +98,7 @@ function createWindow(route, opts = {}) {
   if (st.maximized && !offset) win.maximize();
   const url = baseUrl() + '/' + (opts.newWindow ? '?newwindow=1' : '') + (route ? '#/' + route : '');
   win.loadURL(url);
-  win.once('ready-to-show', () => win.show());
+  win.once('ready-to-show', () => !process.env.BOTION_BACKGROUND && win.show()); // BOTION_BACKGROUND: headless test runs
 
   // links: same-app popups become app windows, everything else opens in the default browser
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -228,7 +228,7 @@ function buildMenu() {
 // ---------------------------------------------------------------- Spotlight (macOS)
 // Pages are put in the system Spotlight index (Core Spotlight); clicking a result opens the page here.
 let spotlight = null;
-if (isMac) {
+if (isMac && !process.env.BOTION_DATA_DIR) { // test copies with their own data folder stay out of Spotlight
   try {
     spotlight = require('./spotlight.node');
   } catch (e) {
@@ -326,9 +326,16 @@ app.whenReady().then(() => {
     writeJson('config.json', { ...readJson('config.json', {}), snapshotDir: r.filePaths[0] });
     return !!snapshotDir();
   });
+  if (isMac && process.env.BOTION_BACKGROUND) app.dock.hide();
   if (isMac) app.dock.setMenu(Menu.buildFromTemplate([{ label: 'New Window', click: () => createWindow() }, { label: 'New Page', click: () => send('new-page') }]));
   createWindow(pendingRoute || undefined);
   pendingRoute = null;
+  // local MCP server for AI assistants (see desktop/mcp.cjs)
+  try {
+    require('./mcp.cjs').startMcp({ app, ipcMain, BrowserWindow, createWindow: () => createWindow(), userData });
+  } catch (e) {
+    console.warn('MCP server unavailable:', e.message);
+  }
   app.on('activate', () => BrowserWindow.getAllWindows().length === 0 && createWindow());
 });
 app.on('window-all-closed', () => !isMac && app.quit());

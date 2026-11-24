@@ -18,4 +18,16 @@ contextBridge.exposeInMainWorld('desktop', {
   spotlightCount: (q) => ipcRenderer.invoke('desktop:spotlight-count', q),
   spotlight: (items) => ipcRenderer.send('desktop:spotlight', items),
   chooseSnapshot: () => ipcRenderer.invoke('desktop:choose-snapshot'),
+  // MCP tool calls from the main process; the window runs them and sends back the result
+  onAgentRequest: (fn) => {
+    ipcRenderer.on('agent:request', async (_e, { id, tool, args }) => {
+      try {
+        const result = await fn(tool, args);
+        ipcRenderer.send('agent:response', { id, result: JSON.parse(JSON.stringify(result ?? null)) });
+      } catch (err) {
+        ipcRenderer.send('agent:response', { id, error: String((err && err.message) || err) });
+      }
+    });
+    ipcRenderer.send('agent:ready');
+  },
 });
